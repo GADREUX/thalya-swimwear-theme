@@ -1,0 +1,25 @@
+<section class="section-padding text-center">
+  <div class="page-width" style="max-width:600px;">
+    <h1>{{ 'templates.search.title' | t }}</h1>
+    <form action="/search" method="get" style="margin-top:32px;">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="SEARCH..." style="width:100%;padding:14px 20px;border:1px solid var(--color-border);background:var(--color-bg-primary);font-family:'Montserrat',sans-serif;font-size:0.85rem;letter-spacing:0.1em;color:var(--color-text-primary);">
+    </form>
+    {% if search.performed %}
+      <p style="margin:24px 0;">{{ search.results_count }} {{ 'templates.search.results_with_count' | t: count: search.results_count }}</p>
+      <div class="grid grid--3" style="margin-top:32px;">
+        {% for item in search.results %}
+          <a href="{{ item.url }}" class="product-card">
+            {% if item.featured_image %}
+              <div class="product-card-media"><img src="{{ item.featured_image | image_url: width: 400 }}" alt="{{ item.title | escape }}" loading="lazy"></div>
+            {% endif %}
+            <div class="product-card-info"><h3 class="product-card-title">{{ item.title }}</h3></div>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Search", "tag": "section", "settings": [] }
+{% endschema %}

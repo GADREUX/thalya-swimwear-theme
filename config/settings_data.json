@@ -1,0 +1,44 @@
+{
+  "current": {
+    "color_light_bg": "#FDFAF5",
+    "color_light_bg_secondary": "#f6dbae",
+    "color_light_text": "#1b1b1b",
+    "color_light_text_secondary": "#5a5a5a",
+    "color_light_accent": "#448aa6",
+    "color_light_accent_secondary": "#07854b",
+    "color_dark_bg": "#0d0d0d",
+    "color_dark_bg_secondary": "#1b1b1b",
+    "color_dark_text": "#f6dbae",
+    "color_dark_text_secondary": "#a89880",
+    "color_dark_accent": "#448aa6",
+    "color_dark_accent_secondary": "#07854b",
+    "color_azure_blue": "#448aa6",
+    "color_light_orange": "#f6dbae",
+    "color_dark_grey": "#1b1b1b",
+    "color_medium_green": "#07854b",
+    "color_button_bg": "#448aa6",
+    "color_button_text": "#FDFAF5",
+    "color_button_bg_secondary": "transparent",
+    "color_button_text_secondary": "#448aa6",
+    "type_header_font": "cormorant_garamond_n4",
+    "type_body_font": "montserrat_n4",
+    "heading_letter_spacing": 6,
+    "body_font_size": 16,
+    "default_theme_mode": "light",
+    "show_theme_toggle": true,
+    "cart_type": "drawer",
+    "show_currency_selector": true,
+    "show_language_selector": false,
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    },
+    "content_for_index": []
+  }
+}

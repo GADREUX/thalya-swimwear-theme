@@ -1,0 +1,47 @@
+<div class="cart-drawer-overlay" data-cart-close></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-header">
+    <h3 style="font-family:'Montserrat',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;">Your Bag ({{ cart.item_count }})</h3>
+    <button data-cart-close aria-label="Close cart" style="color:var(--color-text-primary);">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="cart-drawer-items">
+    {% if cart.item_count > 0 %}
+      {% for item in cart.items %}
+        <div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--color-border);">
+          <a href="{{ item.url }}" style="flex-shrink:0;">
+            {% if item.image %}
+              <img src="{{ item.image | image_url: width: 120 }}" alt="{{ item.title | escape }}" style="width:80px;height:100px;object-fit:cover;">
+            {% endif %}
+          </a>
+          <div style="flex:1;">
+            <h4 style="font-family:'Montserrat',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;">{{ item.product.title }}</h4>
+            {% unless item.variant.title == 'Default Title' %}
+              <p style="font-size:0.7rem;color:var(--color-text-secondary);margin-top:4px;">{{ item.variant.title }}</p>
+            {% endunless %}
+            <p style="font-size:0.85rem;margin-top:8px;">{{ item.final_price | money }}</p>
+            <p style="font-size:0.7rem;color:var(--color-text-secondary);margin-top:4px;">Qty: {{ item.quantity }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="text-center" style="padding:60px 0;">
+        <p style="color:var(--color-text-secondary);">Your bag is empty.</p>
+        <a href="/collections/all" class="btn btn--outline" style="margin-top:24px;">Start Shopping</a>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if cart.item_count > 0 %}
+    <div class="cart-drawer-footer">
+      <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
+        <span style="font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;">Subtotal</span>
+        <span style="font-size:1rem;font-weight:500;">{{ cart.total_price | money }}</span>
+      </div>
+      <a href="/checkout" class="btn btn--primary btn--large" style="width:100%;">Checkout</a>
+      <a href="/cart" style="display:block;text-align:center;margin-top:12px;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--color-text-secondary);">View Bag</a>
+    </div>
+  {% endif %}
+</div>

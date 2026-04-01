@@ -1,0 +1,133 @@
+{%- comment -%} Announcement Bar {%- endcomment -%}
+{% if section.settings.show_announcement %}
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="page-width">
+      <p>{{ section.settings.announcement_text }}</p>
+      {% if section.settings.show_dismiss %}
+        <button data-announcement-dismiss aria-label="Dismiss announcement">✕</button>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{%- comment -%} Main Header {%- endcomment -%}
+<header class="site-header" role="banner">
+  <div class="page-width">
+    <div class="header-inner">
+      {%- comment -%} Mobile Menu Button {%- endcomment -%}
+      <button class="header-action-btn mobile-menu-btn" data-mobile-menu-open aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      {%- comment -%} Logo {%- endcomment -%}
+      <a href="/" class="header-logo" aria-label="{{ shop.name }}">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" width="200" height="auto" loading="eager">
+        {% else %}
+          {{ shop.name }}
+        {% endif %}
+      </a>
+
+      {%- comment -%} Desktop Navigation {%- endcomment -%}
+      <nav class="header-nav" role="navigation" aria-label="Main navigation">
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+
+      {%- comment -%} Header Actions {%- endcomment -%}
+      <div class="header-actions">
+        {%- comment -%} Theme Toggle {%- endcomment -%}
+        {% if settings.show_theme_toggle %}
+          <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark/light mode">
+            <div class="theme-toggle-knob">
+              <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3" stroke="white" stroke-width="2"/><line x1="12" y1="21" x2="12" y2="23" stroke="white" stroke-width="2"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="white" stroke-width="2"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="white" stroke-width="2"/><line x1="1" y1="12" x2="3" y2="12" stroke="white" stroke-width="2"/><line x1="21" y1="12" x2="23" y2="12" stroke="white" stroke-width="2"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="white" stroke-width="2"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="white" stroke-width="2"/></svg>
+            </div>
+          </button>
+        {% endif %}
+
+        {%- comment -%} Search {%- endcomment -%}
+        <button class="header-action-btn" data-search-open aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        {%- comment -%} Cart {%- endcomment -%}
+        <a href="/cart" class="header-action-btn" {% if settings.cart_type == 'drawer' %}data-cart-open{% endif %} aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-count-badge" data-cart-count style="{% if cart.item_count == 0 %}display:none{% endif %}; position:absolute; top:-4px; right:-4px; background:var(--color-accent); color:#fff; width:18px; height:18px; border-radius:50%; font-size:0.6rem; display:flex; align-items:center; justify-content:center;">{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+{%- comment -%} Search Overlay {%- endcomment -%}
+<div class="search-overlay" role="dialog" aria-label="Search">
+  <button class="search-overlay-close header-action-btn" aria-label="Close search">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="search-overlay-inner">
+    <form action="/search" method="get" role="search">
+      <input type="search" name="q" placeholder="SEARCH..." autocomplete="off" aria-label="Search our store">
+    </form>
+  </div>
+</div>
+
+{%- comment -%} Mobile Nav {%- endcomment -%}
+<div class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+  <button class="mobile-nav-close" data-mobile-menu-close aria-label="Close menu">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  {% for link in section.settings.menu.links %}
+    <a href="{{ link.url }}">{{ link.title }}</a>
+  {% endfor %}
+  {% if settings.show_theme_toggle %}
+    <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme" style="margin-top:24px">
+      <div class="theme-toggle-knob">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="white"/></svg>
+      </div>
+    </button>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Announcement Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show Announcement Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "FREE SHIPPING ON ALL U.S. ORDERS OVER $100 ✦ ESCAPE TO BRASIL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dismiss",
+      "label": "Allow Dismiss",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

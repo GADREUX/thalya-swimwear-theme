@@ -1,0 +1,123 @@
+<footer class="site-footer section-padding" role="contentinfo">
+  <div class="page-width">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="header-logo">
+          {% if section.settings.logo != blank %}
+            <img src="{{ section.settings.logo | image_url: width: 180 }}" alt="{{ shop.name }}">
+          {% else %}
+            {{ shop.name }}
+          {% endif %}
+        </a>
+        <p>{{ section.settings.brand_text }}</p>
+      </div>
+
+      {% for block in section.blocks %}
+        <div class="footer-col" {{ block.shopify_attributes }}>
+          <h4 class="footer-heading">{{ block.settings.heading }}</h4>
+          {% if block.type == 'menu' %}
+            <ul class="footer-links">
+              {% for link in block.settings.menu.links %}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {% endfor %}
+            </ul>
+          {% elsif block.type == 'text' %}
+            <div class="footer-text">{{ block.settings.text }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+      <div class="footer-social">
+        {% if settings.social_instagram_link != blank %}
+          <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        {% endif %}
+        {% if settings.social_tiktok_link != blank %}
+          <a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.05a8.28 8.28 0 004.76 1.5V7.12a4.83 4.83 0 01-1-.43z"/></svg>
+          </a>
+        {% endif %}
+        {% if settings.social_facebook_link != blank %}
+          <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+        {% endif %}
+        {% if settings.social_pinterest_link != blank %}
+          <a href="{{ settings.social_pinterest_link }}" target="_blank" rel="noopener" aria-label="Pinterest">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 00-4.37 23.17c-.1-.94-.19-2.4.04-3.44l1.66-7.03s-.42-.85-.42-2.1c0-1.97 1.14-3.44 2.56-3.44 1.21 0 1.79.91 1.79 1.99 0 1.21-.77 3.02-1.17 4.7-.33 1.41.71 2.56 2.1 2.56 2.51 0 4.44-2.65 4.44-6.47 0-3.38-2.43-5.75-5.9-5.75-4.02 0-6.38 3.01-6.38 6.13 0 1.21.47 2.51 1.05 3.22.12.14.13.27.1.41l-.39 1.6c-.06.27-.21.32-.49.19-1.84-.86-2.99-3.54-2.99-5.7 0-4.64 3.37-8.9 9.72-8.9 5.1 0 9.07 3.64 9.07 8.5 0 5.07-3.2 9.15-7.63 9.15-1.49 0-2.89-.77-3.37-1.69l-.92 3.49c-.33 1.29-1.23 2.9-1.83 3.88A12 12 0 0012 0z"/></svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "footer-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer Logo"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_text",
+      "label": "Brand Description",
+      "default": "You can't always go to Brasil — but you can wear it. Born from the heat, the soul, and the body of Rio de Janeiro."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Contact"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Content",
+          "default": "<p>hello@thalyaswimwear.com</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "default": {
+    "blocks": [
+      { "type": "menu", "settings": { "heading": "Shop" } },
+      { "type": "menu", "settings": { "heading": "Info" } },
+      { "type": "text", "settings": { "heading": "Contact", "text": "<p>hello@thalyaswimwear.com</p>" } }
+    ]
+  }
+}
+{% endschema %}

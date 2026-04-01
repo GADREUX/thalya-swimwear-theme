@@ -1,0 +1,128 @@
+<section class="featured-collection section-padding" id="featured-{{ section.id }}">
+  <div class="page-width">
+    <div class="section-header reveal">
+      {% if section.settings.subtitle != blank %}
+        <p class="subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="divider"></div>
+    </div>
+
+    {% assign collection = collections[section.settings.collection] %}
+    {% assign limit = section.settings.products_to_show %}
+
+    <div class="grid grid--{{ section.settings.columns }}">
+      {% for product in collection.products limit: limit %}
+        <div class="product-card reveal" style="transition-delay: {{ forloop.index | times: 0.1 }}s">
+          <a href="{{ product.url }}">
+            <div class="product-card-media">
+              {% if product.featured_image != blank %}
+                <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | escape }}" loading="lazy" width="600" height="800">
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag }}
+              {% endif %}
+
+              {% if product.images[1] != blank %}
+                <img class="product-card-secondary" src="{{ product.images[1] | image_url: width: 600 }}" alt="{{ product.images[1].alt | escape }}" loading="lazy">
+              {% endif %}
+
+              {% if product.compare_at_price > product.price %}
+                <span class="product-card-badge">Sale</span>
+              {% elsif product.available == false %}
+                <span class="product-card-badge" style="background:var(--color-text-secondary)">Sold Out</span>
+              {% endif %}
+            </div>
+
+            <div class="product-card-info">
+              <h3 class="product-card-title">{{ product.title }}</h3>
+              <div class="product-card-price">
+                {% if product.compare_at_price > product.price %}
+                  <span class="compare-price">{{ product.compare_at_price | money }}</span>
+                {% endif %}
+                <span>{{ product.price | money }}</span>
+              </div>
+            </div>
+          </a>
+
+          <div class="product-card-actions">
+            {% if product.available %}
+              <form action="/cart/add" method="post">
+                <input type="hidden" name="id" value="{{ product.first_available_variant.id }}">
+                <button type="submit" class="btn btn--primary" style="width:100%">Quick Add</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.settings.show_view_all and collection %}
+      <div class="text-center" style="margin-top: 48px;">
+        <a href="{{ collection.url }}" class="btn btn--outline">{{ section.settings.view_all_label }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "label": "Products to Show"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View All Button Label",
+      "default": "View All"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

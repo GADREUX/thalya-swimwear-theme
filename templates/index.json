@@ -1,0 +1,117 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "Not a Place. A Temperature.",
+        "subtitle": "ThalyaSwimWear",
+        "text": "You carry the heat. We make the suit.",
+        "button_label": "Shop Collection",
+        "button_link": "/collections/all",
+        "button_label_2": "Our Story",
+        "button_link_2": "/pages/about",
+        "overlay_opacity": 35,
+        "show_scroll_indicator": true
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "item_1": { "type": "text", "settings": { "text": "NOT A PLACE — A TEMPERATURE" } },
+        "item_2": { "type": "text", "settings": { "text": "SALT ON YOUR SHOULDERS" } },
+        "item_3": { "type": "text", "settings": { "text": "BRASIL LOOKS BETTER ON YOU" } },
+        "item_4": { "type": "text", "settings": { "text": "ESCAPE TO BRASIL" } },
+        "item_5": { "type": "text", "settings": { "text": "YOU CARRY THE HEAT" } }
+      },
+      "block_order": ["item_1", "item_2", "item_3", "item_4", "item_5"]
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "The Collection",
+        "subtitle": "New Arrivals",
+        "products_to_show": 4,
+        "columns": "4",
+        "show_view_all": true,
+        "view_all_label": "View All"
+      }
+    },
+    "image_text_1": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "image_left",
+        "subtitle": "Our Story",
+        "heading": "Born from the Heat of Rio",
+        "text": "<p>Thalya Swimwear was born from the body, the warmth, and the soul of Brasil. A brand that doesn't follow trends — it creates identity. Whoever wears THALYA is wearing a piece of a culture that goes far beyond aesthetics.</p>",
+        "button_label": "Discover More",
+        "button_link": "/pages/about"
+      }
+    },
+    "rich_text": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "You Feel the Heat Before You See the Sun",
+        "quote": "O Brasil tem pena do mundo não saber o que a gente sabe.",
+        "quote_author": "Fernanda Torres"
+      }
+    },
+    "collection_list": {
+      "type": "collection-list",
+      "settings": {
+        "heading": "Collections",
+        "subtitle": "Explore",
+        "columns": "3"
+      },
+      "blocks": {
+        "col_1": { "type": "collection" },
+        "col_2": { "type": "collection" },
+        "col_3": { "type": "collection" }
+      },
+      "block_order": ["col_1", "col_2", "col_3"]
+    },
+    "image_text_2": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "image_right",
+        "subtitle": "Crafted in Brasil",
+        "heading": "Fabric That Dries the Second You Step Out of the Water",
+        "text": "<p>Every piece is designed to move with you — from the boardwalk to the bar, from the sand to the city. This is Rio, not a postcard.</p>",
+        "button_label": "Shop Now",
+        "button_link": "/collections/all"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "The Heat Stays",
+        "subtitle": "What They Say"
+      },
+      "blocks": {
+        "test_1": { "type": "testimonial", "settings": { "text": "The moment I put it on, I felt like I was back on that beach. This isn't just a bikini — it's a feeling.", "author": "Sarah M.", "location": "Miami, FL" } },
+        "test_2": { "type": "testimonial", "settings": { "text": "I've never seen swimwear like this. The quality, the cut, the colors — everything feels authentically Brazilian.", "author": "Jessica L.", "location": "Los Angeles, CA" } }
+      },
+      "block_order": ["test_1", "test_2"]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Escape to Brasil",
+        "subtitle": "Stay Connected",
+        "text": "Be the first to know about new collections, exclusive offers, and the warmth that stays on your skin.",
+        "button_label": "Subscribe",
+        "success_message": "Welcome to Thalya. The heat is coming."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "featured_collection",
+    "image_text_1",
+    "rich_text",
+    "collection_list",
+    "image_text_2",
+    "testimonials",
+    "newsletter"
+  ]
+}

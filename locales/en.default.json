@@ -1,0 +1,27 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    }
+  },
+  "cart": {
+    "title": "Your Bag"
+  },
+  "templates": {
+    "search": {
+      "title": "Search",
+      "results_with_count": "results"
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Colors"
+    },
+    "typography": {
+      "name": "Typography"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  }
+}

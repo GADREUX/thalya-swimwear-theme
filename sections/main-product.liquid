@@ -1,0 +1,89 @@
+<section class="section-padding">
+  <div class="page-width">
+    <div class="product-page">
+      <div class="product-gallery">
+        <div class="product-gallery-main">
+          {% if product.featured_image != blank %}
+            <img src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.featured_image.alt | escape }}" id="main-product-image">
+          {% else %}
+            {{ 'product-1' | placeholder_svg_tag }}
+          {% endif %}
+        </div>
+        {% if product.images.size > 1 %}
+          <div class="product-gallery-thumbs">
+            {% for image in product.images %}
+              <button class="{% if forloop.first %}active{% endif %}" aria-label="View image {{ forloop.index }}">
+                <img src="{{ image | image_url: width: 150 }}" data-full-src="{{ image | image_url: width: 1000 }}" alt="{{ image.alt | escape }}">
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="product-info">
+        <p class="product-vendor">{{ product.vendor }}</p>
+        <h1>{{ product.title }}</h1>
+        <div class="product-price">
+          {% if product.compare_at_price > product.price %}
+            <span style="text-decoration:line-through;opacity:0.5;margin-right:8px;">{{ product.compare_at_price | money }}</span>
+          {% endif %}
+          {{ product.price | money }}
+        </div>
+
+        <div class="product-description">{{ product.description }}</div>
+
+        {% form 'product', product %}
+          {% unless product.has_only_default_variant %}
+            {% for option in product.options_with_values %}
+              <div class="product-variants">
+                <span class="variant-label">{{ option.name }}</span>
+                <div class="variant-options">
+                  {% for value in option.values %}
+                    <button type="button" class="variant-option {% if forloop.first %}active{% endif %}">{{ value }}</button>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+          {% endunless %}
+
+          <select name="id" class="visually-hidden" aria-label="Product variant">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                {{ variant.title }} — {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+
+          <button type="submit" class="btn btn--primary btn--large product-add-to-cart" {% unless product.available %}disabled{% endunless %}>
+            {% if product.available %}
+              Add to Bag
+            {% else %}
+              Sold Out
+            {% endif %}
+          </button>
+        {% endform %}
+
+        {% if section.settings.show_share %}
+          <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--color-border);">
+            <p class="subtitle" style="margin-bottom:12px;">Share</p>
+            <div style="display:flex; gap:12px;">
+              <a href="https://www.facebook.com/sharer.php?u={{ shop.url }}{{ product.url }}" target="_blank" rel="noopener" aria-label="Share on Facebook" style="opacity:0.5;">Facebook</a>
+              <a href="https://twitter.com/intent/tweet?url={{ shop.url }}{{ product.url }}&text={{ product.title | url_encode }}" target="_blank" rel="noopener" aria-label="Share on Twitter" style="opacity:0.5;">Twitter</a>
+              <a href="https://pinterest.com/pin/create/button/?url={{ shop.url }}{{ product.url }}&media={{ product.featured_image | image_url: width: 1000 }}&description={{ product.title | url_encode }}" target="_blank" rel="noopener" aria-label="Share on Pinterest" style="opacity:0.5;">Pinterest</a>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Page",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show_share", "label": "Show Share Buttons", "default": true }
+  ]
+}
+{% endschema %}

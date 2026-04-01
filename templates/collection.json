@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-collection", "settings": { "columns": "3", "enable_sorting": true } }
+  },
+  "order": ["main"]
+}

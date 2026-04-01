@@ -1,0 +1,27 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Pular para o conteúdo"
+    }
+  },
+  "cart": {
+    "title": "Sua Sacola"
+  },
+  "templates": {
+    "search": {
+      "title": "Busca",
+      "results_with_count": "resultados"
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Cores"
+    },
+    "typography": {
+      "name": "Tipografia"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Pular para o conteúdo"
+  }
+}

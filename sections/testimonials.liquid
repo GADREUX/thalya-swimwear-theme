@@ -1,0 +1,77 @@
+<section class="section-padding" id="testimonials-{{ section.id }}">
+  <div class="page-width">
+    <div class="section-header reveal">
+      {% if section.settings.subtitle != blank %}
+        <p class="subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="testimonial-slider">
+      {% for block in section.blocks %}
+        <div class="testimonial-slide reveal" {{ block.shopify_attributes }} {% if forloop.index > 1 %}style="display:none"{% endif %} data-slide-index="{{ forloop.index0 }}">
+          <p class="testimonial-text">"{{ block.settings.text }}"</p>
+          <p class="testimonial-author">{{ block.settings.author }}{% if block.settings.location != blank %} — {{ block.settings.location }}{% endif %}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.blocks.size > 1 %}
+      <div style="display:flex; justify-content:center; gap:8px; margin-top:32px;">
+        {% for block in section.blocks %}
+          <button class="testimonial-dot{% if forloop.first %} active{% endif %}" data-slide-target="{{ forloop.index0 }}" style="width:8px;height:8px;border-radius:50%;background:var(--color-border);border:none;cursor:pointer;transition:background 0.3s;" aria-label="Slide {{ forloop.index }}"></button>
+        {% endfor %}
+      </div>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var dots = document.querySelectorAll('.testimonial-dot');
+          var slides = document.querySelectorAll('.testimonial-slide');
+          dots.forEach(function(dot) {
+            dot.addEventListener('click', function() {
+              var idx = parseInt(this.getAttribute('data-slide-target'));
+              slides.forEach(function(s) { s.style.display = 'none'; });
+              dots.forEach(function(d) { d.classList.remove('active'); d.style.background = 'var(--color-border)'; });
+              slides[idx].style.display = 'block';
+              this.classList.add('active');
+              this.style.background = 'var(--color-accent)';
+            });
+          });
+          if (dots[0]) dots[0].style.background = 'var(--color-accent)';
+        });
+      </script>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "What They Say" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Heat Stays" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Testimonial", "default": "The moment I put it on, I felt like I was back on that beach. This isn't just a bikini — it's a feeling." },
+        { "type": "text", "id": "author", "label": "Author", "default": "Sarah M." },
+        { "type": "text", "id": "location", "label": "Location", "default": "Miami, FL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial", "settings": { "text": "I've never seen swimwear like this. The quality, the cut, the colors — everything feels authentically Brazilian.", "author": "Jessica L.", "location": "Los Angeles, CA" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

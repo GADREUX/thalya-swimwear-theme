@@ -1,0 +1,31 @@
+<section class="section-padding">
+  <div class="page-width">
+    <div class="section-header">
+      <h1>{{ blog.title }}</h1>
+      <div class="divider"></div>
+    </div>
+    <div class="grid grid--3">
+      {% for article in blog.articles %}
+        <a href="{{ article.url }}" class="product-card reveal">
+          {% if article.image != blank %}
+            <div class="product-card-media" style="aspect-ratio:4/3;">
+              <img src="{{ article.image | image_url: width: 600 }}" alt="{{ article.image.alt | escape }}" loading="lazy">
+            </div>
+          {% endif %}
+          <div class="product-card-info" style="text-align:left;">
+            <p class="subtitle" style="font-size:0.65rem;margin-bottom:8px;">{{ article.published_at | date: '%B %d, %Y' }}</p>
+            <h3 class="product-card-title" style="text-align:left;">{{ article.title }}</h3>
+            <p style="font-size:0.85rem;margin-top:8px;">{{ article.excerpt_or_content | strip_html | truncatewords: 20 }}</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+    {% if blog.articles.size == 0 %}
+      <p class="text-center" style="padding:40px;">No articles yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Blog", "tag": "section", "settings": [] }
+{% endschema %}

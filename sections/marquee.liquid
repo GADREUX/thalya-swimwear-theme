@@ -1,0 +1,44 @@
+<section class="marquee" id="marquee-{{ section.id }}">
+  <div class="marquee-inner">
+    {% for block in section.blocks %}
+      <span class="marquee-item" {{ block.shopify_attributes }}>
+        {{ block.settings.text }} <span>✦</span>
+      </span>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Text Marquee",
+  "tag": "section",
+  "max_blocks": 8,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "SALT ON YOUR SHOULDERS"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Text Marquee",
+      "blocks": [
+        { "type": "text", "settings": { "text": "NOT A PLACE — A TEMPERATURE" } },
+        { "type": "text", "settings": { "text": "YOU CARRY THE HEAT" } },
+        { "type": "text", "settings": { "text": "BRASIL LOOKS BETTER ON YOU" } },
+        { "type": "text", "settings": { "text": "SALT ON YOUR SHOULDERS" } },
+        { "type": "text", "settings": { "text": "ESCAPE TO BRASIL" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
